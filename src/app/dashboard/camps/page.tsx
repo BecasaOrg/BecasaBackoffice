@@ -40,15 +40,14 @@ export default function CampsPage() {
     }, [fetchCamps]);
 
     const formatDate = (dateString: string) => {
-        try {
-            return new Date(dateString).toLocaleDateString('es-CO', {
+        const date = new Date(`${dateString.slice(0, 10)}T00:00:00`);
+        return isNaN(date.getTime())
+            ? dateString
+            : date.toLocaleDateString('es-CO', {
                 day: '2-digit',
                 month: 'short',
                 year: 'numeric'
             });
-        } catch {
-            return dateString;
-        }
     };
 
     return (
