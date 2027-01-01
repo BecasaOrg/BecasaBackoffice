@@ -340,12 +340,14 @@ export default function CreateCampModal({ onClose, onCreated }: Props) {
                     {/* Deporte */}
                     <div>
                         <label className={labelClass}>Tipo de deporte *</label>
-                        <select 
-                            className='w-full py-2 bg-secondary-light rounded-[7px]' 
-                            name="sport_type" 
-                            value={form.sport_type} 
+                        <select
+                            className='w-full py-2 bg-secondary-light rounded-[7px]'
+                            name="sport_type"
+                            required
+                            value={form.sport_type}
                             onChange={handle}
                         >
+                            <option value="">Selecciona un deporte</option>
                             {Object.entries(mapDeporte).map(([value, label]) => (
                                 <option key={value} value={value}>{label}</option>
                             ))}
